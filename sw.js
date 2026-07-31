@@ -1,4 +1,4 @@
-const CACHE = "vigila-offline-v1";
+const CACHE = "vigila-offline-v2";
 
 const ASSETS = [
   "/",

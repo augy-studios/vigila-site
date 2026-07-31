@@ -31,7 +31,9 @@
     <meta property="og:description"
         content="Vigila — a modern moderation bot for Discord, formerly Verbal Warning Logger. Open source and self-hostable." />
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Jua&family=Nunito&family=Lexend">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
     <link rel="stylesheet" href="/style.css">
     <meta name="theme-color" content="#ccffcc" />
 
@@ -53,29 +55,12 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 </head>
 
-<body class="light" data-font="Jua">
+<body class="light">
     <!-- Ambient background blobs -->
     <div class="bg-blobs" aria-hidden="true">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
-    </div>
-
-    <!-- Font picker -->
-    <div class="font-picker-wrapper" id="fontPickerWrapper">
-        <button class="font-picker-toggle" id="fontPickerToggle" aria-label="Change font" title="Change font">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="4 7 4 4 20 4 20 7" />
-                <line x1="9" y1="20" x2="15" y2="20" />
-                <line x1="12" y1="4" x2="12" y2="20" /></svg>
-            Font
-        </button>
-        <div class="font-dropdown" id="fontDropdown" role="listbox" aria-label="Font options">
-            <div class="font-option active" data-font="Jua" role="option">Jua</div>
-            <div class="font-option" data-font="Nunito" role="option">Nunito</div>
-            <div class="font-option" data-font="Lexend" role="option">Lexend</div>
-        </div>
     </div>
 
     <!-- NAV -->

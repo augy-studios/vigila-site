@@ -1,45 +1,11 @@
-// ---------- Font Picker ----------
-const FONTS = ['Jua', 'Nunito', 'Lexend'];
+// ---------- Font ----------
+// Jua is the only font; clear any font choice saved by the old picker.
 const STORAGE_KEY_FONT = 'vigila-font';
 
-function applyFont(font) {
-    document.body.style.fontFamily = `'${font}', sans-serif`;
-    document.body.dataset.font = font;
-    document.querySelectorAll('.font-option').forEach(opt => {
-        opt.classList.toggle('active', opt.dataset.font === font);
-    });
+function clearStoredFont() {
     try {
-        localStorage.setItem(STORAGE_KEY_FONT, font);
+        localStorage.removeItem(STORAGE_KEY_FONT);
     } catch {}
-}
-
-function initFontPicker() {
-    const toggle = document.getElementById('fontPickerToggle');
-    const dropdown = document.getElementById('fontDropdown');
-
-    // Restore saved font
-    try {
-        const saved = localStorage.getItem(STORAGE_KEY_FONT);
-        if (saved && FONTS.includes(saved)) applyFont(saved);
-    } catch {}
-
-    toggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        dropdown.classList.toggle('open');
-    });
-
-    document.querySelectorAll('.font-option').forEach(opt => {
-        opt.addEventListener('click', () => {
-            applyFont(opt.dataset.font);
-            dropdown.classList.remove('open');
-        });
-    });
-
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('#fontPickerWrapper')) {
-            dropdown.classList.remove('open');
-        }
-    });
 }
 
 // ---------- Copy Buttons ----------
@@ -183,7 +149,7 @@ function initMobileNav() {
 
 // ---------- Init ----------
 document.addEventListener('DOMContentLoaded', () => {
-    initFontPicker();
+    clearStoredFont();
     initCopyButtons();
     initScrollReveal();
     initHighlight();
