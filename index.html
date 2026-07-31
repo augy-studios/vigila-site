@@ -23,13 +23,23 @@
     <title>Vigila | Discord Moderation Bot</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Vigila — a modern moderation bot for Discord, formerly Verbal Warning Logger. Open source and self-hostable.">
+        content="Vigila, a modern moderation bot for Discord, formerly Verbal Warning Logger. Open source and self-hostable.">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Vigila | Discord Moderation Bot" />
     <meta property="og:site_name" content="Vigila" />
     <meta property="og:description"
-        content="Vigila — a modern moderation bot for Discord, formerly Verbal Warning Logger. Open source and self-hostable." />
+        content="Vigila, a modern moderation bot for Discord, formerly Verbal Warning Logger. Open source and self-hostable." />
+
+    <script>
+        (function () {
+            var k = "vigila";
+            var m = localStorage.getItem(k + ".mode") || "light";
+            var c = localStorage.getItem(k + ".colorTheme") || "classic";
+            document.documentElement.setAttribute("data-mode", m);
+            document.documentElement.setAttribute("data-color-theme", c);
+        })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,9 +55,6 @@
     <meta name="twitter:image:src" content="/vigilaicon.png">
     <meta property="og:image" content="/vigilaicon.png" />
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script defer="" src="https://use.fontawesome.com/releases/v6.5.2/js/all.js"></script>
-
     <!-- Highlight.js for code blocks -->
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css"
@@ -55,14 +62,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 </head>
 
-<body class="light">
-    <!-- Ambient background blobs -->
-    <div class="bg-blobs" aria-hidden="true">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
-
+<body>
     <!-- NAV -->
     <nav class="navbar glass">
         <div class="nav-inner">
@@ -76,8 +76,11 @@
                 <a href="#auttaja" class="nav-link">Auttaja Migration</a>
                 <a href="#import-guide" class="nav-link">Import Guide</a>
                 <a href="https://docs.vigila.augystudios.com" class="nav-link nav-link-docs" target="_blank"
-                    rel="noopener">Docs ↗</a>
+                    rel="noopener">Docs <span class="link-ext" data-icon="external-link" aria-hidden="true"></span></a>
             </div>
+            <button class="icon-btn nav-theme-btn" id="themeBtn" type="button" aria-label="Theme">
+                <span data-icon="sun"></span>
+            </button>
             <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navSidebar">
                 <span></span><span></span><span></span>
             </button>
@@ -92,13 +95,14 @@
                 <span class="nav-title">Vigila</span>
                 <span class="nav-badge">v2</span>
             </div>
-            <button class="nav-sidebar-close" id="navSidebarClose" aria-label="Close menu">&#x2715;</button>
+            <button class="nav-sidebar-close" id="navSidebarClose" type="button" aria-label="Close menu"><span
+                    data-icon="close"></span></button>
         </div>
         <nav class="nav-sidebar-links">
             <a href="#about" class="nav-sidebar-link">About</a>
             <a href="#auttaja" class="nav-sidebar-link">Auttaja Migration</a>
             <a href="#import-guide" class="nav-sidebar-link">Import Guide</a>
-            <a href="https://docs.vigila.augystudios.com" class="nav-sidebar-link nav-sidebar-link-docs" target="_blank" rel="noopener">Docs ↗</a>
+            <a href="https://docs.vigila.augystudios.com" class="nav-sidebar-link nav-sidebar-link-docs" target="_blank" rel="noopener">Docs <span class="link-ext" data-icon="external-link" aria-hidden="true"></span></a>
         </nav>
     </div>
     <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
@@ -128,7 +132,7 @@
                     </a>
                     <a href="https://github.com/augy-studios/verbal-warning-logger" class="btn btn-secondary" target="_blank"
                         rel="noopener">
-                        Self-Host Vigila ↗
+                        Self-Host Vigila <span class="link-ext" data-icon="external-link" aria-hidden="true"></span>
                     </a>
                 </div>
                 <p class="hero-hint">Want to self-host or learn more? The documentation has everything you need.</p>
@@ -143,15 +147,15 @@
                     </div>
                     <div class="terminal-body">
                         <div class="terminal-line"><span class="t-dim">[INFO]</span> Vigila is online <span
-                                class="t-green">✓</span></div>
+                                class="t-icon" data-icon="check"></span></div>
                         <div class="terminal-line"><span class="t-dim">[DB]</span> Supabase connected <span
-                                class="t-green">✓</span></div>
+                                class="t-icon" data-icon="check"></span></div>
                         <div class="terminal-line"><span class="t-dim">[CMD]</span> /warn <span
                                 class="t-green">@user</span> <span class="t-yellow">Spamming</span></div>
                         <div class="terminal-line"><span class="t-dim">[LOG]</span> Punishment <span
                                 class="t-green">#6769</span> recorded</div>
                         <div class="terminal-line terminal-cursor"><span class="t-dim">[VIGILA]</span> Ready&nbsp;<span
-                                class="cursor-blink">▌</span></div>
+                                class="cursor-blink"></span></div>
                     </div>
                 </div>
             </div>
@@ -165,27 +169,27 @@
                 <p class="section-body">
                     Vigila (Latin: <em>to watch, to keep guard</em>) is a Discord moderation bot designed for
                     server staff who need reliable, queryable verbal warning records. It was previously known as
-                    <strong>Verbal Warning Logger</strong> — renamed to reflect its broader scope with the introduction
+                    <strong>Verbal Warning Logger</strong>, renamed to reflect its broader scope with the introduction
                     of the staff evaluation poll feature and to establish a more distinct identity.
                 </p>
                 <div class="feature-grid">
                     <div class="feature-card glass">
-                        <div class="feature-icon">📋</div>
+                        <div class="feature-icon" data-icon="clipboard" aria-hidden="true"></div>
                         <h3>Verbal Warning Logging</h3>
                         <p>Record verbal warnings with reasons, timestamps, and moderator attribution.</p>
                     </div>
                     <div class="feature-card glass">
-                        <div class="feature-icon">🔍</div>
+                        <div class="feature-icon" data-icon="search" aria-hidden="true"></div>
                         <h3>Staff Evaluation Polls</h3>
                         <p>Conduct and manage staff evaluation polls to gather feedback and improve moderation practices.</p>
                     </div>
                     <div class="feature-card glass">
-                        <div class="feature-icon">🗄️</div>
+                        <div class="feature-icon" data-icon="database" aria-hidden="true"></div>
                         <h3>SQLite Database</h3>
                         <p>All data is stored in your own SQLite database locally. You own your data, always.</p>
                     </div>
                     <div class="feature-card glass">
-                        <div class="feature-icon">🔓</div>
+                        <div class="feature-icon" data-icon="unlock" aria-hidden="true"></div>
                         <h3>Open Source &amp; Self-Hostable</h3>
                         <p>Deploy Vigila on your own infrastructure. Full documentation available.</p>
                     </div>
@@ -389,6 +393,30 @@ console.log(`\nDone! ${records.length} records processed.`)</code></pre>
         </div>
     </footer>
 
+    <!-- THEME MODAL -->
+    <div class="modal-backdrop hidden" id="themeModal">
+        <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
+            <div class="modal-head">
+                <h2 id="themeModalTitle">Theme</h2>
+                <button class="icon-btn small" type="button" data-close-modal="themeModal" aria-label="Close">
+                    <span data-icon="close"></span>
+                </button>
+            </div>
+            <p class="modal-section-label">Mode</p>
+            <div class="mode-toggle" id="modeToggle">
+                <button class="mode-btn" type="button" data-mode="light" aria-pressed="false"><span
+                        data-icon="sun"></span>Light</button>
+                <button class="mode-btn" type="button" data-mode="dark" aria-pressed="false"><span
+                        data-icon="moon"></span>Dark</button>
+            </div>
+            <p class="modal-section-label">Brand colour</p>
+            <div class="swatch-grid" id="swatchGrid"></div>
+        </div>
+    </div>
+
+    <script src="/js/icons.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/theme.js"></script>
     <script src="/script.js"></script>
 
     <script>

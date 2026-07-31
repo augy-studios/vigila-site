@@ -87,7 +87,7 @@ function initNavHighlight() {
                 const id = entry.target.id;
                 navLinks.forEach(link => {
                     link.style.fontWeight = link.getAttribute('href') === `#${id}` ? '700' : '';
-                    link.style.color = link.getAttribute('href') === `#${id}` ? 'var(--brand-text)' : '';
+                    link.style.color = link.getAttribute('href') === `#${id}` ? 'var(--brand-ink)' : '';
                 });
             }
         });

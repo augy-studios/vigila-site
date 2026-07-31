@@ -1,10 +1,13 @@
-const CACHE = "vigila-offline-v2";
+const CACHE = "vigila-v2";
 
 const ASSETS = [
   "/",
   "/index.html",
   "/style.css",
   "/script.js",
+  "/js/icons.js",
+  "/js/ui.js",
+  "/js/theme.js",
   "/vigilaicon.png",
   "/favicon.ico",
   "/manifest.json"
