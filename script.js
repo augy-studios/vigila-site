@@ -98,15 +98,6 @@ function initNavHighlight() {
     sections.forEach(s => observer.observe(s));
 }
 
-// ---------- PWA Service Worker ----------
-function registerSW() {
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/sw.js').catch(() => {});
-        });
-    }
-}
-
 // ---------- Mobile Nav Sidebar ----------
 function initMobileNav() {
     const hamburger = document.getElementById('navHamburger');
@@ -155,5 +146,4 @@ document.addEventListener('DOMContentLoaded', () => {
     initHighlight();
     initNavHighlight();
     initMobileNav();
-    registerSW();
 });
