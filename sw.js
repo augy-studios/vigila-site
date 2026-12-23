@@ -1,7 +1,7 @@
 // Bump on every change to anything this worker serves, not once per release.
 // The browser only sees an update when this file's bytes change, so a deploy
 // that leaves VERSION alone never reaches anybody who has the site cached.
-const VERSION = "2026-09-23.1";
+const VERSION = "2026-12-23.1";
 const CACHE = `vigila-${VERSION}`;
 
 // Third-party files at pinned URLs: the font, highlight.js. Kept across
@@ -16,6 +16,9 @@ const CDN_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflar
 const ASSETS = [
   "/",
   "/style.css",
+  "/liquid-glass.css",
+  "/js/glass.js",
+  "/js/glass-page.js",
   "/script.js",
   "/js/icons.js",
   "/js/ui.js",
